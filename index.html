@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời Chúc Mừng Sinh Nhật</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Nhân vật giao thư -->
+        <div class="character-section">
+            <!-- <div class="character">
+                <div class="head">
+                    <div class="eyes">
+                        <div class="eye left"></div>
+                        <div class="eye right"></div>
+                    </div>
+                    <div class="mouth"></div>
+                </div>
+                <div class="body"></div>
+                <div class="arms">
+                    <div class="arm left"></div>
+                    <div class="arm right"></div>
+                </div>
+                <div class="legs">
+                    <div class="leg left"></div>
+                    <div class="leg right"></div>
+                </div>
+            </div> -->
+            <p class="character-text">Chào bạn! 👋</p>
+        </div>
+
+        <!-- Bức thư -->
+        <div class="letter-section">
+            <div class="envelope" id="envelope">
+                    <div class="envelope-front">
+                        <!-- <div class="envelope-flap"></div> -->
+                        <div class="envelope-body">
+                            <p class="envelope-text">📬</p>
+                        </div>
+                        <!-- Bức thư ẩn bên trong phong thư -->
+                        <div class="letter" id="letter" aria-hidden="true">
+                            <div class="letter-paper">Thư của bạn</div>
+                        </div>
+                    </div>
+                </div>
+            <p class="letter-description">Một bức thư đặc biệt cho bạn!</p>
+        </div>
+
+        <!-- Nút mở thư -->
+    <button class="open-button" id="openBtn">📭 Mở hộp thư</button>
+
+        <!-- Nội dung lời chúc mừng (ẩn ban đầu) -->
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <span class="close" id="closeBtn">&times;</span>
+                <div class="greeting-message">
+                    <h1>🎉 CHÚC MỪNG SINH NHẬT! 🎉</h1>
+                    <div class="confetti"></div>
+
+                    <!-- Hình ảnh bất ngờ (thêm ảnh vào thư mục hoặc sửa đường dẫn nếu muốn) -->
+                    <img id="surpriseImg" class="surprise-img" src="e0aa6b138c2d0073593c.jpg" alt="Bất ngờ" aria-hidden="true">
+
+                    <p class="greeting-text">
+                        Anh chúc mừng tuổi mới của em nha!<br><br>
+                        Chúc em một ngày sinh nhật tuyệt vời,<br>
+                        Tràn đầy niềm vui, hạnh phúc và những điều tốt lành.<br><br>
+                        Mong rằng mỗi khoảnh khắc hôm nay<br>
+                        sẽ để lại những ký ức đẹp trong trái tim bạn.<br><br>
+                        Chúc em luôn mạnh khỏe, thành công<br>
+                        và đạt được tất cả những ước mơ của mình! ⭐<br>
+                        Chúc em có buổi sinh nhật thật vui vẻ bên gia đình và bạn bè! 🎉🎁<br>
+                        Do anh làm gấp gáp nên không được chu đáo lắm nha! Mong em thông cảm! 😅
+                    </p>
+
+                    <!-- <div class="wishes">
+                        <div class="wish-item">🎂 Một chiếc bánh ngon lành</div>
+                        <div class="wish-item">🎈 Những bong bóng rực rỡ</div>
+                        <div class="wish-item">🎊 Niềm vui vô tận</div>
+                        <div class="wish-item">💝 Tình yêu từ những người thân yêu</div>
+                    </div> -->
+
+                    <button class="close-greeting" id="closeGreeting">Đóng thư! 💕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

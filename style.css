@@ -1,0 +1,564 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 30px;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    /* responsive container: wider on desktop so the form isn't too narrow */
+    max-width: clamp(360px, 60vw, 920px);
+    width: min(92%, 1200px);
+    animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== NHÂN VẬT ===== */
+.character-section {
+    margin-bottom: 40px;
+}
+
+.character {
+    width: 120px;
+    height: 150px;
+    margin: 0 auto 15px;
+    position: relative;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.head {
+    width: 50px;
+    height: 50px;
+    background: #FFB6C1;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    position: relative;
+    box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.eyes {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 15px;
+}
+
+.eye {
+    width: 8px;
+    height: 8px;
+    background: #333;
+    border-radius: 50%;
+    animation: blink 3s infinite;
+}
+
+@keyframes blink {
+    0%, 90%, 100% {
+        height: 8px;
+    }
+    95% {
+        height: 2px;
+    }
+}
+
+.mouth {
+    width: 20px;
+    height: 10px;
+    background: #FF69B4;
+    border-radius: 0 0 20px 20px;
+    margin: 10px auto 0;
+    animation: smile 2s infinite;
+}
+
+@keyframes smile {
+    0%, 100% {
+        transform: scaleY(1);
+    }
+    50% {
+        transform: scaleY(1.2);
+    }
+}
+
+.body {
+    width: 40px;
+    height: 35px;
+    background: #87CEEB;
+    border-radius: 10px 10px 0 0;
+    margin: 0 auto;
+}
+
+.arms {
+    display: flex;
+    justify-content: space-around;
+    width: 120px;
+    margin: -20px auto 0;
+}
+
+.arm {
+    width: 35px;
+    height: 15px;
+    background: #FFB6C1;
+    border-radius: 10px;
+    animation: wave 1s infinite alternate;
+}
+
+.arm.right {
+    animation: wave 1s infinite alternate-reverse;
+}
+
+@keyframes wave {
+    from {
+        transform: rotate(-20deg);
+    }
+    to {
+        transform: rotate(20deg);
+    }
+}
+
+.legs {
+    display: flex;
+    justify-content: space-around;
+    width: 40px;
+    margin: 5px auto 0;
+}
+
+.leg {
+    width: 12px;
+    height: 25px;
+    background: #333;
+    border-radius: 5px;
+}
+
+.character-text {
+    font-size: 20px;
+    color: #667eea;
+    font-weight: bold;
+    animation: fadeIn 1s ease-in;
+}
+
+/* ===== BỨC THƯ ===== */
+.letter-section {
+    margin-bottom: 40px;
+    animation: fadeIn 1.2s ease-in;
+}
+
+.envelope {
+    /* responsive envelope: min for small phones, preferred around 40vw, max for large screens */
+    width: clamp(160px, 40vw, 260px);
+    height: clamp(110px, 22vw, 170px);
+    margin: 0 auto 15px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.envelope-front {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.envelope-flap {
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+    border-radius: 50px 50px 0 0;
+    position: absolute;
+    top: 0;
+    /* Removed strong red border/box-shadow and disabled flap animation to avoid red blinking */
+    border: 0; /* no hard red border */
+    box-shadow: none;
+    animation: none; /* disable continuous flap animation */
+}
+
+/* Khi phong thư được mở (mở nắp) */
+.envelope.opened .envelope-flap {
+    transform-origin: top center;
+    transform: rotateX(-160deg) translateY(-10px);
+    animation: none;
+}
+
+/* Bức thư (ẩn mặc định) */
+.letter {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0;
+    transition: all 0.45s ease;
+    pointer-events: none;
+}
+
+.envelope.opened .letter {
+    opacity: 1;
+    transform: translate(-50%, -30%) scale(1);
+    pointer-events: auto;
+}
+
+.letter-paper {
+    /* responsive letter paper: scales with viewport while keeping readable aspect */
+    width: clamp(110px, 32vw, 150px);
+    height: clamp(70px, 18vw, 110px);
+    background: linear-gradient(180deg, #fff 0%, #f9f9f9 100%);
+    border: 2px solid #eee;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #764ba2;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Surprise image inside modal */
+.surprise-img {
+    /* responsive surprise image: comfortable size on phones and larger screens */
+    max-width: 85%;
+    width: clamp(140px, 50vw, 320px);
+    height: auto;
+    margin: 10px auto 20px;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.modal.show .surprise-img {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Audio control inside modal */
+.audio-control-wrap {
+    margin: 8px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.audio-control {
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+.audio-control[hidden] {
+    display: none;
+}
+.audio-status {
+    font-size: 13px;
+    color: #666;
+}
+
+@keyframes flap {
+    0%, 100% {
+        transform: rotateX(0deg);
+    }
+    50% {
+        transform: rotateX(-15deg);
+    }
+}
+
+.envelope-body {
+    width: 100%;
+    height: 100%;
+    background: white;
+    /* use a soft neutral border instead of bright red */
+    border: 2px solid #eee;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.envelope-text {
+    font-size: 60px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.letter-description {
+    font-size: 16px;
+    color: #666;
+    margin-top: 10px;
+}
+
+/* ===== NÚT MỞ ===== */
+.open-button {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    margin-top: 20px;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    animation: fadeIn 1.4s ease-in;
+    position: relative;
+    overflow: hidden;
+}
+
+.open-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+}
+
+.open-button:active {
+    transform: translateY(-1px);
+}
+
+/* Ripple effect for buttons */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: rgba(255,255,255,0.6);
+    animation: ripple 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ===== MODAL LỜI CHÚC ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease-in;
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #fff5f7 0%, #f0e6ff 100%);
+    padding: 36px 28px;
+    border-radius: 24px;
+    /* make modal content adapt to screen: wider on desktop, narrower on phones */
+    max-width: clamp(320px, 70vw, 900px);
+    width: 92%;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: popUp 0.5s ease-out;
+    /* ensure tall content can scroll on small screens */
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+}
+
+@keyframes popUp {
+    from {
+        opacity: 0;
+        transform: scale(0.5) rotateZ(-5deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotateZ(0deg);
+    }
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.greeting-message {
+    text-align: center;
+}
+
+.greeting-message h1 {
+    font-size: 32px;
+    color: #764ba2;
+    margin-bottom: 20px;
+    animation: bounce 1.5s infinite;
+}
+
+.greeting-text {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    animation: fadeIn 0.8s ease-in 0.3s both;
+}
+
+.wishes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.wish-item {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #667eea;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+    animation: slideUp 0.6s ease-out both;
+}
+
+.wish-item:nth-child(1) { animation-delay: 0.4s; }
+.wish-item:nth-child(2) { animation-delay: 0.5s; }
+.wish-item:nth-child(3) { animation-delay: 0.6s; }
+.wish-item:nth-child(4) { animation-delay: 0.7s; }
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-greeting {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.close-greeting:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+}
+
+/* ===== CONFETTI ===== */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    z-index: 1001;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 16px;
+        margin: 12px;
+    }
+
+    .character {
+        width: 100px;
+        height: 130px;
+    }
+
+    .head {
+        width: 40px;
+        height: 40px;
+    }
+
+    .greeting-message h1 {
+        font-size: 24px;
+    }
+
+    .greeting-text {
+        font-size: 14px;
+        padding: 0 6px;
+    }
+
+    .wishes {
+        grid-template-columns: 1fr;
+    }
+
+    .open-button {
+        padding: 12px 30px;
+        font-size: 14px;
+    }
+
+    /* reduce modal padding on small screens so content fits better */
+    .modal-content {
+        padding: 22px 16px;
+        border-radius: 18px;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
